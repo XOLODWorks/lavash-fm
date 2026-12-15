@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org/js/telegram-web-app.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="lavash-version" content="3.4.6">
+  <meta name="theme-color" content="#191721">
+  <title data-en="Lavash FM — Night Shift">Лаваш FM — Ночная смена</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sound-mix.css">
+  <script src="i18n.js" defer></script>
+  <script src="sound-mix.js" defer></script>
+  <script src="game-input.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="story-art.js" defer></script>
+  <script src="night-art.js" defer></script>
+  <script src="day-art.js" defer></script>
+  <script src="music.js" defer></script>
+  <script src="kiosk-taps.js" defer></script>
+  <script src="progress-backup.js" defer></script>
+  <script src="telegram-save.js" defer></script>
+  <link rel="stylesheet" href="telegram-mini-app.css">
+  <script src="telegram-mini-app.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <audio id="radioPlayer" loop preload="none"></audio>
+  <header><div class="bar">
+    <div class="brand" aria-label="Лаваш FM" data-en-aria-label="Lavash FM"><canvas data-art="flame" width="24" height="24" aria-hidden="true"></canvas><span data-en="LAVASH">ЛАВАШ</span><b>FM</b></div>
+    <div class="mix-actions"><button id="sound" class="sound" type="button" aria-label="Включить звук" data-en-aria-label="Turn sound on" aria-pressed="false"><canvas width="18" height="16" data-art="sound" aria-hidden="true"></canvas><span data-en="Sound off">Звук выкл.</span></button><button id="mixToggle" type="button" aria-label="Настроить громкость музыки и эффектов" data-en-aria-label="Set music and effects volumes" aria-haspopup="dialog" aria-controls="mixDialog" data-en="Mixer">Микшер</button></div>
+  </div></header>
+  <main>
+    <div class="headline"><div><div class="open"><i></i> <span data-en="KIOSK OPEN">КИОСК ОТКРЫТ</span></div><h1 id="shiftTitle" data-en="Night Shift">Ночная смена</h1></div>
+      <div class="wallet"><canvas data-art="coin" width="16" height="16" aria-hidden="true"></canvas><div><small data-en="Cash">Касса</small><strong id="cash">0</strong></div></div>
+    </div>
+    <div class="station">
+      <div class="booth-side">
+      <section class="booth" aria-label="Кухня Шороха" data-en-aria-label="Shorokh’s kitchen">
+        <div class="awning" id="stockAwning" aria-hidden="true"></div>
+        <div class="night-window" id="panWindow"><button type="button" id="sceneButton" aria-label="Собирать шаурму на доске" data-en-aria-label="Make shawarma on the board"><canvas id="scene" width="320" height="154" aria-hidden="true"></canvas><canvas id="nightFX" width="320" height="154" aria-hidden="true"></canvas><span id="float" aria-hidden="true"></span></button>
+          <button type="button" id="moonTouch" hidden aria-label="Сменить фазу луны" data-en-aria-label="Change moon phase"></button></div>
+        <button type="button" class="chef" id="chefButton" aria-label="Шеф Шорох" data-en-aria-label="Chef Shorokh"><canvas data-art="chef" width="32" height="32" aria-hidden="true"></canvas><span><b data-en="Chef Shorokh">Шеф Шорох</b><span id="speech" data-en="Lavash is on the board. Let&#x27;s go!">Лаваш на доске. Погнали!</span></span></button>
+      </section>
+      <div class="booth-notices">
+        <div class="kiosk-tuning" id="kioskTuning" aria-label="Оборудование киоска" data-en-aria-label="Kiosk equipment" role="group" hidden>
+          <button type="button" id="fixtureToggle" aria-label="Предметы киоска" data-en-aria-label="Kiosk fixtures" title="Предметы киоска" data-en-title="Kiosk fixtures" aria-expanded="false" aria-controls="fixturePanel" hidden><canvas data-art="toolbox" width="16" height="16" aria-hidden="true"></canvas><span data-en="Fixtures">Предметы</span></button>
+          <div class="radio-dial" id="radioDeck" hidden>
+            <label for="stationSelect" data-en="Lavash FM">Лаваш FM</label>
+            <div class="station-picker"><span id="stationName" aria-hidden="true" data-en="Grill Funk">Гриль-фанк</span><select id="stationSelect" aria-label="Радиостанция Лаваш FM" data-en-aria-label="Lavash FM radio station"><option data-en="Grill Funk">Гриль-фанк</option><option data-en="Moonlit Lo-Fi">Лунный lo-fi</option><option data-en="Charcoal Disco">Диско на углях</option></select></div>
+            <button type="button" id="radioToggle" aria-label="Включить радио" data-en-aria-label="Play radio" title="Включить радио" data-en-title="Play radio" aria-pressed="false"></button>
+          </div>
+          <button type="button" id="snowLevel" hidden><span aria-hidden="true">❄</span> <span id="snowName" data-en="Snow">Снег</span></button>
+        </div>
+        <div id="fixturePanel" hidden><label for="fixtureSelect" data-en="Kiosk fixtures">Предметы киоска</label><select id="fixtureSelect"></select><button type="button" id="useFixture"></button></div>
+        <section id="morningPanel" aria-labelledby="morningHeading" hidden><div><h2 id="morningHeading"></h2><p id="morningGoal"></p><progress id="stampMeter" aria-label="Штампы постоянных гостей" data-en-aria-label="Loyalty stamps"></progress></div><button type="button" id="startMorning" data-en="Open the breakfast shift">Открыть утреннюю смену</button></section>
+        <section class="film" aria-labelledby="filmTitle">
+          <canvas id="poster" width="320" height="180" aria-hidden="true"></canvas>
+          <div><h2 id="filmTitle" data-en="Escape the Kiosk">Побег из киоска</h2><span id="filmGoal"></span><span id="signalStatus"></span></div>
+          <div class="film-actions"><button id="openStory" type="button" disabled data-en="Story locked">Сюжет закрыт</button><button id="openArcade" type="button" hidden data-en="Mini-games">Мини-игры</button></div>
+        </section>
+      </div>
+      </div>
+      <section class="ticket" aria-labelledby="recipe"><div class="ticket-head"><b data-en="CURRENT ORDER">ТЕКУЩИЙ ЗАКАЗ</b><span id="serial">№ 001</span></div>
+        <div class="recipe-block"><small id="guest" data-en="Passerby">Прохожий</small><h2 id="recipe" data-en="Classic">Классика</h2><div class="reward"><canvas data-art="coin" width="16" height="16" aria-hidden="true"></canvas><span id="reward" data-en="+18 per order">+18 за заказ</span><small id="knifeTip" hidden></small></div></div>
+        <div class="knife-slot">
+          <div id="knifeTask" class="knife-layout"><b id="knifeOperation"></b><button class="knife-switch" type="button" id="quickKnife" hidden data-en="Equip knife">Взять нож</button><small id="knifeHint"></small></div>
+          <div class="knife-layout size-copy" aria-hidden="true"><b id="cutMeasure"></b><span class="knife-switch" data-en="Shop · 135">В магазин · 135</span><small id="knifeMeasure"></small></div>
+        </div>
+        <div id="morningRequest" hidden><p id="requestLine"></p><div class="extras" role="group" aria-label="Добавка к завтраку" data-en-aria-label="Breakfast add-on"><button type="button" data-extra="0" data-en="Herbs">Зелень</button><button type="button" data-extra="1" data-en="Hot sauce">Острый соус</button><button type="button" data-extra="2" data-en="Lemon">Лимон</button></div><small id="extraResult"></small></div>
+        <div class="visitor-slot" id="visitorSlot" hidden><div class="visitor-tag" id="visitorNote" hidden></div><div class="visitor-tag size-copy" id="visitorMeasure" aria-hidden="true"></div></div>
+        <div class="progress"><div><b id="step" data-en="Prep">Сборка</b><span id="count">0 / 8</span></div><div id="meter" role="progressbar" aria-label="Сборка заказа" data-en-aria-label="Order prep" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i></i></div></div>
+        <div class="action-dock"><span id="dockCount" aria-hidden="true"></span><button type="button" id="action" data-en="Make shawarma">Собрать шаурму</button></div>
+        <button type="button" id="pour" hidden data-en="Add tea · +8">Добавить чай · +8</button>
+        <button type="button" id="autoToggle" hidden data-en="Auto-serve">Автовыдача</button>
+      </section>
+    </div>
+    <section class="shop" aria-labelledby="shopTitle"><div class="shophead"><h2 id="shopTitle" data-en="Upgrades">Улучшения</h2><span id="rate" data-en="1 per tap">1 за нажатие</span></div>
+      <div class="shopnav" role="group" aria-label="Раздел магазина" data-en-aria-label="Shop section"><button type="button" data-group="kitchen" aria-pressed="true" data-en="Kitchen">Кухня</button><button type="button" data-group="street" aria-pressed="false" data-en="Guests">Для гостей</button><button type="button" data-group="look" aria-pressed="false" data-en="Looks">Облик</button><button type="button" data-group="decor" aria-pressed="false" data-en="Decor">Декор</button><button type="button" data-group="knives" aria-pressed="false" data-en="Knives">Ножи</button><button type="button" data-group="morning" aria-pressed="false" hidden data-en="Breakfast">Завтраки</button></div>
+      <div class="wares" id="wares"></div>
+    </section>
+    <details class="district" id="contracts" hidden><summary><span data-en="Neighborhood Contracts">Заказы района</span> <small id="contractStatus"></small></summary>
+      <p id="contractHint"></p><div id="contractActions"></div></details>
+    <footer><span id="saved" data-en="Progress is stored on this device">Прогресс сохраняется на устройстве</span><span id="served" data-en="Orders served · 0">Заказов выдано · 0</span></footer>
+    <div class="sr" id="notice" role="status" aria-live="polite"></div>
+  </main>
+</body></html>

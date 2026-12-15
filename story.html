@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#201d2f"><title data-en="Escape from the Kiosk · Lavash FM">Побег из киоска · Лаваш FM</title>
+  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="sound-mix.css">
+  <script src="i18n.js" defer></script>
+  <script src="telegram-save.js" defer></script>
+  <script src="sound-mix.js" defer></script>
+  <script src="game-input.js" defer></script>
+  <script src="story-art.js" defer></script><script src="arcade.js" defer></script><script src="sign-lines.js" defer></script><script src="bonus.js" defer></script><script src="market-flight.js" defer></script><script src="rooftop-hop.js" defer></script><script src="steam-run.js" defer></script><script src="yard3d.js" defer></script><script src="dispatch.js" defer></script><script src="arcade-wallet.js" defer></script><script src="music.js" defer></script><script src="story.js" defer></script>
+</head>
+<body>
+  <header><div class="bar"><button id="back" type="button" data-en="‹ Kiosk">‹ В киоск</button><b><span data-en="LAVASH">ЛАВАШ</span> <i>FM</i></b><button id="arcadeHome" type="button" hidden data-en="Arcade">Игротека</button><button id="dispatchExit" type="button" hidden data-en="Exit to kiosk">Выйти в киоск</button><button id="map" type="button" data-en="Route">Маршрут</button></div></header>
+  <main>
+    <div class="mast"><div><small id="chapterNo"></small><h1 id="title" data-en="Escape from the Kiosk">Побег из киоска</h1></div><div class="switches"><button type="button" id="music" aria-pressed="true" data-en="♫ Music">♫ Музыка</button><button id="mixToggle" type="button" aria-label="Настроить громкость музыки и эффектов" data-en-aria-label="Adjust music and effects volume" aria-haspopup="dialog" aria-controls="mixDialog" data-en="Mixer">Микшер</button><button type="button" id="pause" hidden data-en="Pause">Пауза</button></div></div>
+    <nav id="track" aria-label="Прогресс истории" data-en-aria-label="Story progress"></nav>
+    <section class="cabinet" aria-label="Игровая сцена" data-en-aria-label="Game scene">
+      <div class="playfield"><canvas id="screen" width="320" height="180" aria-label="Приключения шаурмы по имени Рулет" data-en-aria-label="The adventures of Roll the shawarma wrap"></canvas>
+      <canvas id="yard" hidden aria-label="Трёхмерный двор ночного радио" data-en-aria-label="3D courtyard of the night radio station"></canvas></div>
+      <div id="gestureGuide" hidden><b id="gestureTitle"></b><span id="gestureDetail"></span></div>
+      <div class="monitor"><i></i><span id="hud" data-en="Shorokh goes on air">Шорох выходит в эфир</span>
+        <div id="roofReadout" aria-hidden="true">
+          <span title="Высота" data-en-title="Height">↥ <b id="roofHeight">0</b></span>
+          <span title="Личный рекорд" data-en-title="Personal best"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M4 2h10v2h3v4h-1v2h-3V8h2V6h-1v1c0 3-2 5-4 5v2h3v2H5v-2h3v-2C6 12 4 10 4 7V6H3v2h2v2H2V8H1V4h3z"/></svg> <b id="roofBest">0</b></span>
+          <canvas id="roofIcons" width="68" height="24"></canvas>
+        </div>
+      </div>
+    </section>
+    <div class="play-tools"><section id="panel" aria-live="polite"><h2 id="heading"></h2><p id="dialogue"></p><p id="hint"></p></section>
+    <div id="controls" aria-label="Управление игрой" data-en-aria-label="Game controls"></div>
+    <div id="lineTools" hidden><button type="button" id="lineClear" data-en="Clear board">Очистить поле</button><button type="button" id="lineNext" hidden data-en="Next sign">Следующая вывеска</button></div>
+    <div id="actions"></div>
+    <aside id="evidence" hidden aria-live="polite"></aside></div>
+    <div id="walletStrip" hidden><span class="coin-mark" aria-hidden="true">◆</span><span data-en="My tokens">Мои коины</span><strong id="walletBalance" aria-live="polite">0</strong></div>
+    <div id="chapters" hidden></div>
+    <details id="journal"><summary><span data-en="Travel journal">Путевой журнал</span> <span id="clueCount"></span></summary><div id="entries"></div></details>
+    <p id="record"></p>
+  </main>
+</body></html>
