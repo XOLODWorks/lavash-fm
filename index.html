@@ -2,35 +2,74 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org/js/telegram-web-app.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://lavash-fm-stars-owner.xolodworks.workers.dev; frame-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org/js/telegram-web-app.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://lavash-fm-save.xolodworks.workers.dev https://lavash-fm-stars-owner.xolodworks.workers.dev; frame-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="lavash-version" content="3.4.6">
+  <meta name="lavash-version" content="3.4.7-rc.1">
   <meta name="theme-color" content="#191721">
   <title data-en="Lavash FM — Night Shift">Лаваш FM — Ночная смена</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=53c51173d1a27c96">
   <link rel="stylesheet" href="sound-mix.css">
+  <script src="telegram-mini-app.js?v=e92ca6c06614eeb1" defer></script>
   <script src="i18n.js" defer></script>
-  <script src="sound-mix.js" defer></script>
+  <script src="sound-mix.js?v=b586e01b3604cf55" defer></script>
   <script src="game-input.js" defer></script>
   <script src="art.js" defer></script>
   <script src="story-art.js" defer></script>
   <script src="night-art.js" defer></script>
   <script src="day-art.js" defer></script>
   <script src="music.js" defer></script>
-  <script src="kiosk-taps.js" defer></script>
-  <script src="progress-backup.js" defer></script>
-  <script src="telegram-save.js" defer></script>
+  <script src="kiosk-taps.js?v=909d3695d48a72f1" defer></script>
+  <script src="progress-backup.js?v=1aa6d784bf94bc4a" defer></script>
+  <script src="telegram-save.js?v=b172faa886732bea" defer></script>
   <link rel="stylesheet" href="telegram-mini-app.css">
-  <script src="telegram-mini-app.js" defer></script>
-  <script src="arcade-wallet.js" defer></script><script src="stars-invoice.js?v=tg92-1" defer></script><script src="stars-balance.js?v=tg96-1" defer></script><script src="game.js?v=tg96-1" defer></script>
+  
+  <script src="arcade-wallet.js" defer></script><script src="stars-invoice.js?v=81a3cc679270578d" defer></script><script src="stars-balance.js?v=54cc8b62c6b61e20" defer></script><script src="game.js?v=b795fe3187474712" defer></script>
+<style>
+    #lfOpening{position:fixed;inset:0;z-index:2147483600;display:grid;place-content:center;justify-items:center;gap:14px;background:#1e1928;color:#fff2d7;font:900 italic 25px system-ui;pointer-events:auto}
+    #lfOpening b{color:#ffce57}
+    #lfOpening::after{content:"";width:110px;height:4px;background:linear-gradient(90deg,#58425b 0 30%,#ffce57 30% 65%,#58425b 65%);background-size:240% 100%;animation:lfLoad 1s linear infinite alternate}
+    @keyframes lfLoad{to{background-position:100% 0}}
+    @media(prefers-reduced-motion:reduce){#lfOpening::after{animation:none}}
+    body:has(dialog[open]) #lfOpening{display:none}
+    dialog header,dialog h2,dialog h3{background:transparent;box-shadow:none}
+    </style><style>
+/* Keep the shop and order controls readable under the Telegram header. */
+.shop .item .buy{min-height:44px;border-radius:7px;align-self:end}
+.shop .shopnav{gap:8px;margin-block:12px 14px}
+.shop .shopnav button{border-radius:7px;padding-inline:8px}
+.shop .item{border-radius:9px;row-gap:12px}
+.kiosk-nav button,.mix-actions button{border-radius:8px}
+.kiosk-nav button svg,.mix-actions button canvas{flex-shrink:0;display:block}
+.shop .item button:focus-visible,.kiosk-nav button:focus-visible,.mix-actions button:focus-visible{outline:2px solid #ffcf68;outline-offset:2px}
+@media(max-width:720px),(pointer:coarse) and (max-height:540px){
+ .shop .item .buy{min-height:46px;align-self:center}
+ .shop .shopnav button{padding-inline:4px}
+ .shop .shopnav{row-gap:7px}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:540px) and (min-width:480px){
+ body:not(.in-story) .station .ticket .action-dock{
+  position:static;width:100%;order:-1;padding:0;box-shadow:none;border:0;background:transparent
+ }
+ body:not(.in-story) .station .ticket .action-dock #dockCount{display:none}
+ body:not(.in-story) .station .ticket .action-dock #action{margin:0;min-height:46px}
+ .station .ticket .knife-layout{margin-top:4px}
+}
+</style>
 </head>
-<body>
+<body><div role="status" id="lfOpening"><span>ЛАВАШ <b>FM</b></span></div>
   <audio id="radioPlayer" loop preload="none"></audio>
   <header><div class="bar">
     <div class="brand" aria-label="Лаваш FM" data-en-aria-label="Lavash FM"><canvas data-art="flame" width="24" height="24" aria-hidden="true"></canvas><span data-en="LAVASH">ЛАВАШ</span><b>FM</b></div>
-    <div class="mix-actions"><button id="sound" class="sound" type="button" aria-label="Включить звук" data-en-aria-label="Turn sound on" aria-pressed="false"><canvas width="18" height="16" data-art="sound" aria-hidden="true"></canvas><span data-en="Sound off">Звук выкл.</span></button><button id="mixToggle" type="button" aria-label="Настроить громкость музыки и эффектов" data-en-aria-label="Set music and effects volumes" aria-haspopup="dialog" aria-controls="mixDialog" data-en="Mixer">Микшер</button></div>
+    <div class="mix-actions"><button id="sound" class="sound" type="button" aria-label="Включить звук" data-en-aria-label="Turn sound on" aria-pressed="false"><canvas width="18" height="16" data-art="sound" aria-hidden="true"></canvas><span data-en="Sound off">Звук выкл.</span></button><button id="mixToggle" type="button" aria-label="Настройки" data-en-aria-label="Settings" aria-haspopup="dialog" aria-controls="mixDialog" data-en="Settings">Настройки</button></div>
   </div></header>
   <main>
+    <nav class="kiosk-nav" aria-label="Разделы игры" data-en-aria-label="Game sections">
+      <button type="button" id="toKiosk" aria-current="location"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 2h12v2H3zM2 5h14v2h1v2h-3V7h-2v2H9V7H7v2H4V7H3v2H1V7h1zM3 10h2v4h8v-4h2v4h1v2H2v-2h1z"/></svg><span data-en="Kiosk">Киоск</span></button>
+      <button type="button" id="toArcade" hidden><svg aria-hidden="true" viewBox="0 0 18 18"><path fill-rule="evenodd" d="M4 4h10v2h2v3h1v6h-3v-2H4v2H1V9h1V6h2zM5 7v1H3v2h2v1h2v-1h1V8H7V7zm7 0v2h2V7zm-2 3v2h2v-2z"/></svg><span data-en="Arcade">Игры</span></button>
+      <button type="button" id="toShop"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M7 2h4v2h2v2h2v2h2v2h-5v6H6v-6H1V8h2V6h2V4h2z"/></svg><span data-en="Upgrades">Улучшения</span></button>
+    </nav>
     <div class="headline"><div><div class="open"><i></i> <span data-en="KIOSK OPEN">КИОСК ОТКРЫТ</span></div><h1 id="shiftTitle" data-en="Night Shift">Ночная смена</h1></div>
       <div class="wallet"><canvas data-art="coin" width="16" height="16" aria-hidden="true"></canvas><div><small data-en="Cash">Касса</small><strong id="cash">0</strong></div></div>
     </div>
