@@ -76,3 +76,5 @@ body .bar button:not([hidden]):active{border-color:#ffcf69;background:#463848}
  body.playing:not(.wide-play) .mast>div:first-child{flex:1 1 106px}
  body.playing:not(.wide-play) .mast h1{font-size:clamp(14px,4vw,18px);line-height:1.18}
 }
+
+.arcade-room #chapters button.early-locked .number{color:#ffda81}.early-game{box-sizing:border-box;width:min(360px,calc(100% - 28px));max-height:90dvh;padding:20px;margin:auto;background:#2b2434;color:#fff2d6;border:2px solid #ffcf65;border-radius:12px;box-shadow:0 4px #9b512e;font:16px/1.45 Segoe UI,Arial,sans-serif;overflow:auto}.early-game::backdrop{background:#0c0913d1}.early-game h2{font-size:22px;line-height:1.15;margin:0 0 14px}.early-game p{margin:8px 0 14px}.early-game [role=status]{padding:12px;background:#211c29;color:#a8f0c9;border-radius:6px}.early-game button{width:100%;min-height:48px;margin:6px 0;white-space:normal}.early-game .early-buy{color:#301f26;background:#ffd36a;border-color:#ffe4a2}
