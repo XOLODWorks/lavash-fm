@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="sound-mix.css">
   <script src="telegram-mini-app.js?v=e92ca6c06614eeb1" defer></script>
   <script src="i18n.js" defer></script>
-  <script src="sound-mix.js?v=b586e01b3604cf55" defer></script>
+  <script src="sound-mix.js?v=032ce402ac542d1f" defer></script>
   <script src="game-input.js" defer></script>
   <script src="art.js" defer></script>
   <script src="story-art.js" defer></script>
@@ -25,7 +25,7 @@
   <script src="telegram-save.js?v=90aa3450fb6fe440" defer></script>
   <link rel="stylesheet" href="telegram-mini-app.css">
   
-  <script src="arcade-wallet.js?v=998de3df7ec32a58" defer></script><script src="stars-invoice.js?v=81a3cc679270578d" defer></script><script src="stars-balance.js?v=54cc8b62c6b61e20" defer></script><script src="game.js?v=dd2bf5354555e094" defer></script>
+  <script src="arcade-wallet.js?v=998de3df7ec32a58" defer></script><script src="stars-invoice.js?v=81a3cc679270578d" defer></script><script src="stars-balance.js?v=54cc8b62c6b61e20" defer></script><script src="game.js?v=9f9ac0c6bb167a8e" defer></script>
 <style>
     #lfOpening{position:fixed;inset:0;z-index:2147483600;display:grid;place-content:center;justify-items:center;gap:14px;background:#1e1928;color:#fff2d7;font:900 italic 25px system-ui;pointer-events:auto}
     #lfOpening b{color:#ffce57}
@@ -57,7 +57,7 @@
  .station .ticket .knife-layout{margin-top:4px}
 }
 </style>
-</head>
+<style>#lfAudience{margin:14px 0;padding:14px;line-height:1.45;overflow-wrap:anywhere}#lfAudience[hidden]{display:none}#lfAudience summary{cursor:pointer;color:#ffda84}#lfAudience p{margin:12px 0}#lfAudience button{padding:12px;min-height:46px;width:100%;color:#201a2b;background:#ffd165;border:0;border-radius:8px;font:inherit;font-weight:700}#lfAudience output:not(:empty){display:block;margin-top:10px}</style></head>
 <body><div role="status" id="lfOpening"><span>ЛАВАШ <b>FM</b></span></div>
   <audio id="radioPlayer" loop preload="none"></audio>
   <header><div class="bar">
@@ -120,6 +120,7 @@
     </section>
     <details class="district" id="contracts" hidden><summary><span data-en="Neighborhood Contracts">Заказы района</span> <small id="contractStatus"></small></summary>
       <p id="contractHint"></p><div id="contractActions"></div></details>
+    <details class="district" id="lfAudience" hidden><summary></summary><p></p><button type="button"></button><output role="status"></output></details>
     <footer><span id="saved" data-en="Progress is stored on this device">Прогресс сохраняется на устройстве</span><span id="served" data-en="Orders served · 0">Заказов выдано · 0</span></footer>
     <div class="sr" id="notice" role="status" aria-live="polite"></div>
   </main>
